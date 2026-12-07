@@ -937,6 +937,7 @@ local function copy_diagnostic_to_clipboard()
   end
 end
 
+-- COPY DIAGNOSTIC MESSAGE TO CLIPBOARD
 vim.keymap.set('n', '<leader>yd', copy_diagnostic_to_clipboard, { noremap = true, silent = true })
 
 ------------------------------
@@ -1325,7 +1326,7 @@ end
 -- NOTE: ipatch the below bindings are intended to work with prefix keys ie. `d` or `v`
 -- You can use the capture groups defined in `textobjects.scm`
 -- the below mapping is intended to be used with the leader key prefix
-vim.keymap.set("n", "<leader>yaf", yank_textobject_to_clipboard("@function.outer"), { desc = "Yank function to clipboard" })
+vim.keymap.set("n", "<leader>yaf", yank_textobject_to_clipboard("@function.outer"), { desc = "Yank function to system clipboard" })
 -- NOTE: the below binding will not copy the function to the system clipboard
 vim.keymap.set({ "x", "o" }, "af", function() select.select_textobject("@function.outer", "textobjects") end)
 vim.keymap.set({ "x", "o" }, "if", function() select.select_textobject("@function.inner", "textobjects") end)
