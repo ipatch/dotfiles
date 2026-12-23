@@ -53,6 +53,9 @@ if status is-interactive
   else if [ -d /usr/local/Homebrew ]
     set -gx bp "/usr/local"
     eval ($bp/bin/brew shellenv)
+  else if [ -d /opt/homebrew ]
+    set -gx bp "/opt/homebrew"
+    eval ($bp/bin/brew shellenv)
   end
 
   # $USER tooling / homebrew / homebrew specific aliases
@@ -357,6 +360,8 @@ if status is-interactive
     $HOME/.local/share/nvim/mason/bin \
     # below entry should NOT be added
     $HOME/wtf/bin \
+    /opt/homebrew/bin \
+    /opt/homebrew/sbin \
 
     # nowork solargraph
     # $HOME/.gem/ruby/3.0.0/bin \
