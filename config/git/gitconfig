@@ -521,3 +521,9 @@
 	directory = /opt/flutter
 [cinnabar]
 	version-check = 1708466130
+[credential "https://github.com"]
+	helper = 
+	helper = !/home/capin/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/home/capin/homebrew/bin/gh auth git-credential
