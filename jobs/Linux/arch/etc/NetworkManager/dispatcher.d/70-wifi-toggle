@@ -1,5 +1,12 @@
 #!/bin/bash
+#----
 # Wi-Fi off while wired has internet access, on otherwise.
+#----
+# NOTE: the below command can be used to install this file so that the proper perms are set for the system.
+# sudo install -D -o root -g root -m 755 .../70-wifi-toggle /etc/NetworkManager/dispatcher.d/70-wifi-toggle
+
+
+
 export LC_ALL=C
 iface="$1"
 action="$2"
