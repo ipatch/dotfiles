@@ -1,3 +1,6 @@
+# NOTE: the below command can be used to install this file so that the proper perms are set for the system.
+# sudo install -D -o root -g root -m 644 .../wifi-toggle-boot.service /etc/systemd/system/wifi-toggle-boot.service
+
 [Unit]
 Description=Set Wi-Fi radio based on wired connectivity
 After=NetworkManager.service
