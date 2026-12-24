@@ -1,0 +1,11 @@
+[Unit]
+Description=Set Wi-Fi radio based on wired connectivity
+After=NetworkManager.service
+Requires=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/etc/NetworkManager/dispatcher.d/70-wifi-toggle none boot
+
+[Install]
+WantedBy=multi-user.target

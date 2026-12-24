@@ -1,0 +1,42 @@
+#!/bin/bash
+# Wi-Fi off while wired has internet access, on otherwise.
+export LC_ALL=C
+iface="$1"
+action="$2"
+
+# Print connected wired interfaces (en*/eth* only: skips veth, tun, bridges)
+wired_devs() {
+    nmcli -t -f DEVICE,STATE device | awk -F: '$1 ~ /^(en|eth)/ && $2 ~ /^connected/ {print $1}'
+}
+
+wired_online() {
+    local dev
+    for dev in $(wired_devs); do
+        nmcli -g GENERAL.IP4-CONNECTIVITY device show "$dev" | grep -q full && return 0
+    done
+    return 1
+}
+
+case "$action" in
+    up|down)
+        case "$iface" in en*|eth*) ;; *) exit 0 ;; esac
+        [ "$action" = up ] && tries=10 || tries=1
+        ;;
+    connectivity-change)
+        # With no wired link, leave a manual "wifi off" alone
+        [ -n "$(wired_devs)" ] || exit 0
+        tries=3
+        ;;
+    boot) tries=10 ;;
+    *) exit 0 ;;
+esac
+
+for ((i = 0; i < tries; i++)); do
+    if wired_online; then
+        nmcli radio wifi off
+        exit 0
+    fi
+    sleep 1
+done
+
+nmcli radio wifi on
